@@ -1,4 +1,4 @@
-name: Profile Automation (Stats + Snake + 3D Contrib)
+name: Profile Automation (Stats + Pac-Man + 3D Contrib)
 
 on:
   schedule:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   update-graphs:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,21 +32,27 @@ jobs:
           OUT_DIR: output_dist
         run: node .github/scripts/generate-stats.mjs
 
-      - name: Generate GitHub Contribution Snake (Light & Dark)
-        uses: Platane/snk/svg-only@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+      - name: Generate Pac-Man Contribution Graph (Light & Dark)
+        uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            output_dist/github-contribution-grid-snake.svg
-            output_dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+          github_token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          games: "pacman"
+          player_style: "opportunistic"
+          hide_month_labels: "false"
 
-      - name: Generate 3D Isometric Contribution Graph
-        uses: yoshi389111/github-profile-3d-contrib@0.8.0
+      - name: Recolor Pac-Man Contribution Grid to Crimson-Orange Gradient
+        env:
+          PACMAN_DIR: dist
+          OUT_DIR: output_dist
+        run: node .github/scripts/recolor-pacman.mjs
+
+      - name: Generate 3D Isometric Contribution Graph (Crimson-Orange Dark & Light)
+        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/config/3d-contrib-crimson.json
 
       - name: Push all SVGs to output branch as repo owner
         run: |
@@ -57,5 +63,5 @@ jobs:
           git config user.name "Dzee69"
           git config user.email "deidengsaragih37@gmail.com"
           git add .
-          git commit -m "chore: update real stats, snake, and 3D contribution graphs"
+          git commit -m "chore: update crimson-orange stats, pacman, and 3D contribution graphs"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output

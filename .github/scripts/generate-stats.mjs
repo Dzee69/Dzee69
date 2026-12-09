@@ -81,11 +81,13 @@ function renderStatsSvg(stats, theme) {
   const bg = isDark ? '#0D1117' : '#FFFFFF';
   const border = isDark ? '#7F1D1D' : '#E2E8F0';
   const titleColor = isDark ? '#F87171' : '#9F1239';
-  const iconColor = isDark ? '#EF4444' : '#E11D48';
+  const iconColor = isDark ? '#EF4444' : '#DC2626';
   const textColor = isDark ? '#E5E7EB' : '#334155';
   const valueColor = isDark ? '#FFFFFF' : '#0F172A';
-  const trackColor = isDark ? '#2A1215' : '#FFE4E6';
-  const ringColor = isDark ? '#EF4444' : '#E11D48';
+  const trackColor = isDark ? '#2A1215' : '#FEE2E2';
+  const gradStart = isDark ? '#DC2626' : '#991B1B';
+  const gradMid = isDark ? '#EF4444' : '#DC2626';
+  const gradEnd = '#F97316';
 
   const r = 38;
   const circ = +(2 * Math.PI * r).toFixed(2);
@@ -108,8 +110,19 @@ function renderStatsSvg(stats, theme) {
   }).join('');
 
   return `<svg width="450" height="190" viewBox="0 0 450 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="crimson-orange-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${gradStart}" />
+      <stop offset="50%" stop-color="${gradMid}" />
+      <stop offset="100%" stop-color="${gradEnd}" />
+    </linearGradient>
+    <linearGradient id="crimson-orange-dot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${gradMid}" />
+      <stop offset="100%" stop-color="${gradEnd}" />
+    </linearGradient>
+  </defs>
   <style>
-    .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${titleColor}; }
+    .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: url(#crimson-orange-dot); }
     .label { font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${textColor}; }
     .val   { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${valueColor}; }
     .grade { font: 800 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${valueColor}; }
@@ -120,7 +133,7 @@ function renderStatsSvg(stats, theme) {
   ${rowsXml}
   <g transform="translate(366, 102)">
     <circle cx="0" cy="0" r="${r}" fill="none" stroke="${trackColor}" stroke-width="6" />
-    <circle cx="0" cy="0" r="${r}" fill="none" stroke="${ringColor}" stroke-width="6"
+    <circle cx="0" cy="0" r="${r}" fill="none" stroke="url(#crimson-orange-ring)" stroke-width="6"
       stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"
       transform="rotate(-90)" />
     <text x="0" y="7" text-anchor="middle" class="grade">${esc(stats.rank.label)}</text>
@@ -165,12 +178,16 @@ function renderLangsSvg(langs, theme) {
 
   return `<svg width="350" height="190" viewBox="0 0 350 190" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <linearGradient id="langs-title-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${isDark ? '#EF4444' : '#991B1B'}" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
     <clipPath id="lang-bar-clip">
       <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5" />
     </clipPath>
   </defs>
   <style>
-    .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${titleColor}; }
+    .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: url(#langs-title-grad); }
     .lang  { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${textColor}; }
     .pct   { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${mutedColor}; }
   </style>
@@ -190,19 +207,28 @@ function renderStreakSvg(streak, theme) {
   const bg = isDark ? '#0D1117' : '#FFFFFF';
   const border = isDark ? '#7F1D1D' : '#E2E8F0';
   const divider = isDark ? '#7F1D1D' : '#E2E8F0';
-  const ring = isDark ? '#EF4444' : '#E11D48';
-  const fire = isDark ? '#F87171' : '#E11D48';
+  const gradStart = isDark ? '#DC2626' : '#991B1B';
+  const gradEnd = '#F97316';
   const numColor = isDark ? '#FFFFFF' : '#0F172A';
-  const currLabel = isDark ? '#F87171' : '#9F1239';
   const sideLabel = isDark ? '#D1D5DB' : '#334155';
   const dateColor = isDark ? '#9CA3AF' : '#64748B';
 
   return `<svg width="520" height="175" viewBox="0 0 520 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="streak-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${gradStart}" />
+      <stop offset="100%" stop-color="${gradEnd}" />
+    </linearGradient>
+    <linearGradient id="streak-fire" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626" />
+      <stop offset="100%" stop-color="#FB923C" />
+    </linearGradient>
+  </defs>
   <style>
     .num   { font: 800 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${numColor}; }
     .cnum  { font: 800 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${numColor}; }
     .lbl   { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${sideLabel}; }
-    .clbl  { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${currLabel}; }
+    .clbl  { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: url(#streak-grad); }
     .date  { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${dateColor}; }
   </style>
   <rect x="0.5" y="0.5" width="519" height="174" rx="8" fill="${bg}" stroke="${border}" />
@@ -217,9 +243,9 @@ function renderStreakSvg(streak, theme) {
   <text x="86" y="130" text-anchor="middle" class="date">${esc(streak.firstDate ? `${fmtDate(streak.firstDate)} - Present` : 'Present')}</text>
 
   <!-- Center: Current Streak -->
-  <circle cx="260" cy="64" r="36" fill="none" stroke="${ring}" stroke-width="4.5" />
+  <circle cx="260" cy="64" r="36" fill="none" stroke="url(#streak-grad)" stroke-width="4.5" />
   <rect x="247" y="18" width="26" height="20" fill="${bg}" />
-  <path d="M260 18 C262 23 267 25 266 31 C265 35 262 37 260 37 C257 37 254 34 254 30 C254 27 256 25 257 23 C257 26 259 27 260 25 C261 23 260 20 260 18 Z" fill="${fire}" />
+  <path d="M260 18 C262 23 267 25 266 31 C265 35 262 37 260 37 C257 37 254 34 254 30 C254 27 256 25 257 23 C257 26 259 27 260 25 C261 23 260 20 260 18 Z" fill="url(#streak-fire)" />
   <text x="260" y="74" text-anchor="middle" class="cnum">${esc(streak.current)}</text>
   <text x="260" y="122" text-anchor="middle" class="clbl">Current Streak</text>
   <text x="260" y="144" text-anchor="middle" class="date">${esc(fmtShortRange(streak.currentStart, streak.currentEnd))}</text>

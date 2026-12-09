@@ -142,12 +142,12 @@ I'm currently working with my team to build and run **Aplikasi TUNTAS** (`tuntas
 
 ### GitHub Activity & Analytics
 
-<!-- 1. Animated Contribution Snake (Auto-updated harian via GitHub Actions) -->
+<!-- 1. Animated Pac-Man Contribution Grid — Crimson-Orange Theme (Auto-updated harian via GitHub Actions) -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/github-contribution-grid-snake.svg" />
-    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/Dzee69/Dzee69/output/github-contribution-grid-snake.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/pacman-contribution-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/pacman-contribution-graph.svg" />
+    <img alt="GitHub Pac-Man Contribution Graph" src="https://raw.githubusercontent.com/Dzee69/Dzee69/output/pacman-contribution-graph.svg" width="100%" />
   </picture>
 </div>
 
@@ -180,12 +180,12 @@ I'm currently working with my team to build and run **Aplikasi TUNTAS** (`tuntas
 
 <br/>
 
-<!-- 4. 3D Isometric Contribution Graph (Auto-generated harian ke branch output) -->
+<!-- 4. 3D Isometric Contribution Graph — Crimson-Orange Magma (Auto-generated harian ke branch output) -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/profile-3d-contrib/profile-night-green.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/profile-3d-contrib/profile-green-animate.svg" />
-    <img alt="3D Contribution Graph" src="https://raw.githubusercontent.com/Dzee69/Dzee69/output/profile-3d-contrib/profile-green-animate.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/profile-3d-contrib/profile-crimson-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/profile-3d-contrib/profile-crimson-light.svg" />
+    <img alt="3D Contribution Graph" src="https://raw.githubusercontent.com/Dzee69/Dzee69/output/profile-3d-contrib/profile-crimson-light.svg" width="100%" />
   </picture>
 </div>
 
