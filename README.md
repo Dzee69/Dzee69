@@ -153,28 +153,28 @@ I'm currently working with my team to build and run **Aplikasi TUNTAS** (`tuntas
 
 <br/>
 
-<!-- 2. Adaptive Stats + Top Languages (Dark: Crimson Merah · Light: Soft Rose-Slate) -->
+<!-- 2. Real Stats + Top Languages (Auto-generated incl. Private Repos — Dark: Crimson · Light: Rose-Slate) -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=Dzee69&show_icons=true&count_private=true&include_all_commits=true&hide_border=false&bg_color=0D1117&border_color=7F1D1D&title_color=F87171&icon_color=EF4444&text_color=E5E7EB&ring_color=EF4444" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api?username=Dzee69&show_icons=true&count_private=true&include_all_commits=true&hide_border=false&bg_color=FFFFFF&border_color=E2E8F0&title_color=9F1239&icon_color=E11D48&text_color=334155&ring_color=E11D48" />
-    <img alt="GitHub Stats" src="https://github-stats-extended.vercel.app/api?username=Dzee69&show_icons=true&count_private=true&include_all_commits=true&hide_border=false&bg_color=FFFFFF&border_color=E2E8F0&title_color=9F1239&icon_color=E11D48&text_color=334155&ring_color=E11D48" height="170" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/stats-light.svg" />
+    <img alt="GitHub Stats" src="https://raw.githubusercontent.com/Dzee69/Dzee69/output/stats-light.svg" height="175" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=Dzee69&layout=compact&hide_border=false&bg_color=0D1117&border_color=7F1D1D&title_color=F87171&text_color=E5E7EB" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=Dzee69&layout=compact&hide_border=false&bg_color=FFFFFF&border_color=E2E8F0&title_color=9F1239&text_color=334155" />
-    <img alt="Top Languages" src="https://github-stats-extended.vercel.app/api/top-langs/?username=Dzee69&layout=compact&hide_border=false&bg_color=FFFFFF&border_color=E2E8F0&title_color=9F1239&text_color=334155" height="170" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/langs-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/langs-light.svg" />
+    <img alt="Top Languages" src="https://raw.githubusercontent.com/Dzee69/Dzee69/output/langs-light.svg" height="175" />
   </picture>
 </div>
 
 <br/>
 
-<!-- 3. Adaptive GitHub Streak Stats -->
+<!-- 3. Real GitHub Streak Stats (Auto-generated incl. Private Repos) -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Dzee69&background=0D1117&border=7F1D1D&stroke=7F1D1D&ring=EF4444&fire=F87171&currStreakNum=FFFFFF&sideNums=F3F4F6&currStreakLabel=F87171&sideLabels=9CA3AF&dates=9CA3AF&border_radius=8" />
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=Dzee69&background=FFFFFF&border=E2E8F0&stroke=E2E8F0&ring=E11D48&fire=E11D48&currStreakNum=0F172A&sideNums=0F172A&currStreakLabel=9F1239&sideLabels=475569&dates=64748B&border_radius=8" />
-    <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=Dzee69&background=FFFFFF&border=E2E8F0&stroke=E2E8F0&ring=E11D48&fire=E11D48&currStreakNum=0F172A&sideNums=0F172A&currStreakLabel=9F1239&sideLabels=475569&dates=64748B&border_radius=8" height="170" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/streak-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dzee69/Dzee69/output/streak-light.svg" />
+    <img alt="GitHub Streak" src="https://raw.githubusercontent.com/Dzee69/Dzee69/output/streak-light.svg" height="170" />
   </picture>
 </div>
 
@@ -188,9 +188,6 @@ I'm currently working with my team to build and run **Aplikasi TUNTAS** (`tuntas
     <img alt="3D Contribution Graph" src="https://raw.githubusercontent.com/Dzee69/Dzee69/output/profile-3d-contrib/profile-green-animate.svg" width="100%" />
   </picture>
 </div>
-
-> [!NOTE]
-> Stats above only count contributions from public repositories; most project work lives in private repositories.
 
 ---
 

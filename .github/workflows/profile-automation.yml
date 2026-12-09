@@ -1,4 +1,4 @@
-name: Profile Automation (Snake + 3D Contrib)
+name: Profile Automation (Stats + Snake + 3D Contrib)
 
 on:
   schedule:
@@ -17,6 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate Real GitHub Stats, Languages & Streak SVGs (incl. Private)
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          OUT_DIR: output_dist
+        run: node .github/scripts/generate-stats.mjs
+
       - name: Generate GitHub Contribution Snake (Light & Dark)
         uses: Platane/snk/svg-only@v3
         env:
@@ -42,5 +57,5 @@ jobs:
           git config user.name "Dzee69"
           git config user.email "deidengsaragih37@gmail.com"
           git add .
-          git commit -m "chore: update snake and 3D contribution graphs"
+          git commit -m "chore: update real stats, snake, and 3D contribution graphs"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
